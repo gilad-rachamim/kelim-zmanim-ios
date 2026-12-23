@@ -37,7 +37,11 @@ struct HomeView: View {
         let cal = model.calendar()
         let day = cal.date(byAdding: .day, value: offset, to: now)!
         let zmanim = Zmanim.list(model.sunDay(day))
-        let next = offset == 0 ? zmanim.first { ($0.time ?? .distantPast) > now } : nil
+        var next = offset == 0 ? zmanim.first { ($0.time ?? .distantPast) > now } : nil
+        // אחרי הזמן האחרון של היום: הבא בתור הוא של מחר
+        if offset == 0 && next == nil {
+            next = Zmanim.list(model.sunDay(cal.date(byAdding: .day, value: 1, to: now)!)).first
+        }
         let shabbat = model.shabbat(from: day)
         return ScrollViewReader { _ in
             ScrollView {
@@ -151,7 +155,7 @@ struct HomeView: View {
                 let passed = offset == 0 && (z.time ?? .distantFuture) <= now
                 HStack(alignment: .firstTextBaseline) {
                     VStack(alignment: .leading, spacing: 1) {
-                        Text(z.name).font(z.id == next?.id ? .body.bold() : .body)
+                        Text(z.name).font(z.time == next?.time ? .body.bold() : .body)
                         if let m = z.mga { Text("מג״א: \(model.clock(m))").font(.caption).foregroundStyle(.secondary) }
                     }
                     Spacer()
