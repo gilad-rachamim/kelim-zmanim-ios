@@ -1,0 +1,38 @@
+// אותה רשימה כמו בדפי השבת באתר
+extension City {
+    static let all: [City] = [
+        City(id: "yerushalaim", name: "ירושלים", lat: 31.778, lon: 35.235, minutes: 40),
+        City(id: "tel-aviv", name: "תל אביב", lat: 32.08, lon: 34.78, minutes: 20),
+        City(id: "haifa", name: "חיפה", lat: 32.79, lon: 34.99, minutes: 30),
+        City(id: "beer-sheva", name: "באר שבע", lat: 31.25, lon: 34.79, minutes: 20),
+        City(id: "petah-tikva", name: "פתח תקווה", lat: 32.09, lon: 34.88, minutes: 20),
+        City(id: "rishon-lezion", name: "ראשון לציון", lat: 31.97, lon: 34.79, minutes: 20),
+        City(id: "netanya", name: "נתניה", lat: 32.32, lon: 34.85, minutes: 20),
+        City(id: "ashdod", name: "אשדוד", lat: 31.8, lon: 34.65, minutes: 20),
+        City(id: "bnei-brak", name: "בני ברק", lat: 32.08, lon: 34.83, minutes: 20),
+        City(id: "holon", name: "חולון", lat: 32.02, lon: 34.78, minutes: 20),
+        City(id: "ramat-gan", name: "רמת גן", lat: 32.07, lon: 34.82, minutes: 20),
+        City(id: "bat-yam", name: "בת ים", lat: 32.02, lon: 34.75, minutes: 20),
+        City(id: "rehovot", name: "רחובות", lat: 31.89, lon: 34.81, minutes: 20),
+        City(id: "ashkelon", name: "אשקלון", lat: 31.67, lon: 34.57, minutes: 20),
+        City(id: "beit-shemesh", name: "בית שמש", lat: 31.71, lon: 35.0, minutes: 30),
+        City(id: "modiin", name: "מודיעין", lat: 31.9, lon: 35.0, minutes: 20),
+        City(id: "herzliya", name: "הרצליה", lat: 32.17, lon: 34.84, minutes: 20),
+        City(id: "kfar-saba", name: "כפר סבא", lat: 32.18, lon: 34.91, minutes: 20),
+        City(id: "raanana", name: "רעננה", lat: 32.18, lon: 34.87, minutes: 20),
+        City(id: "hadera", name: "חדרה", lat: 32.44, lon: 34.92, minutes: 20),
+        City(id: "lod", name: "לוד", lat: 31.95, lon: 34.89, minutes: 20),
+        City(id: "ramla", name: "רמלה", lat: 31.93, lon: 34.87, minutes: 20),
+        City(id: "kiryat-gat", name: "קריית גת", lat: 31.61, lon: 34.77, minutes: 20),
+        City(id: "dimona", name: "דימונה", lat: 31.07, lon: 35.03, minutes: 20),
+        City(id: "eilat", name: "אילת", lat: 29.557, lon: 34.952, minutes: 20),
+        City(id: "hevron", name: "חברון וקריית ארבע", lat: 31.53, lon: 35.1, minutes: 20),
+        City(id: "tveria", name: "טבריה", lat: 32.79, lon: 35.53, minutes: 20),
+        City(id: "tzfat", name: "צפת", lat: 32.965, lon: 35.496, minutes: 20),
+        City(id: "afula", name: "עפולה", lat: 32.61, lon: 35.29, minutes: 20),
+        City(id: "akko", name: "עכו", lat: 32.93, lon: 35.08, minutes: 20),
+        City(id: "nahariya", name: "נהריה", lat: 33.01, lon: 35.1, minutes: 20),
+        City(id: "karmiel", name: "כרמיאל", lat: 32.92, lon: 35.3, minutes: 20),
+        City(id: "kiryat-shmona", name: "קריית שמונה", lat: 33.2, lon: 35.57, minutes: 20)
+    ]
+}
