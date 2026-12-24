@@ -43,8 +43,13 @@ final class ZmanimUITests: XCTestCase {
         } catch { print("AUDIT \(name): failed to run \(error)") }
     }
 
+    /// ‏SwiftUI עוטף ערכים משובצים בתווי כיווניות בלתי נראים; מתעלמים מהם בהשוואה
+    private func loose(_ s: String) -> String {
+        s.map { NSRegularExpression.escapedPattern(for: String($0)) }.joined(separator: "[\\u200e\\u200f\\u2066-\\u2069]*")
+    }
+
     private func any(_ part: String) -> XCUIElement {
-        app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", part)).firstMatch
+        app.descendants(matching: .any).matching(NSPredicate(format: "label MATCHES %@", "(?s).*" + loose(part) + ".*")).firstMatch
     }
 
     /// מה שכן על המסך, בשורה אחת, כדי שהכשל יהיה קריא בלוג
@@ -180,7 +185,7 @@ final class ZmanimUITests: XCTestCase {
     func testJerusalemFridayTimes() {
         launch(now: friday)
         see("יום שישי, 8 בינואר")
-        see("כ״ט בטבת תשפ״ז")
+        see("כ״ט בטבת ה׳תשפ״ז")
         see("הזמן הבא · בעוד 4 דק׳")
         checkList(jan8)
         see("מג״א: 08:36")
@@ -233,7 +238,7 @@ final class ZmanimUITests: XCTestCase {
         launch(now: friday)
         tap("יום הבא")
         see("יום שבת, 9 בינואר")
-        see("א׳ בשבט תשפ״ז")
+        see("א׳ בשבט ה׳תשפ״ז")
         see("16:52")
         XCTAssertFalse(any("הזמן הבא").exists)
         tap("יום קודם")
