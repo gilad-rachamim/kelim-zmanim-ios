@@ -131,6 +131,11 @@ final class ZmanimUITests: XCTestCase {
         let b = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons[label]
         guard b.waitForExistence(timeout: wait) else { return false }
         b.tap()
+        // במכשיר קטן עם טקסט ענק הלחיצה הראשונה לפעמים לא נקלטת בזמן שהחלון עוד נפתח
+        if !b.waitForNonExistence(timeout: 3) {
+            print("TEST note: system alert still up after tap: \(label)")
+            b.tap()
+        }
         return true
     }
 
