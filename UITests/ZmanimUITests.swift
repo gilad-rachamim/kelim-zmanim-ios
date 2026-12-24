@@ -47,11 +47,23 @@ final class ZmanimUITests: XCTestCase {
         app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", part)).firstMatch
     }
 
+    /// מה שכן על המסך, בשורה אחת, כדי שהכשל יהיה קריא בלוג
+    private func dump() -> String {
+        var out: [String] = []
+        func walk(_ s: XCUIElementSnapshot) {
+            if !s.label.isEmpty { out.append(s.label) }
+            if let v = s.value as? String, !v.isEmpty { out.append(v) }
+            s.children.forEach(walk)
+        }
+        if let s = try? app.snapshot() { walk(s) }
+        return String(out.joined(separator: " ¦ ").replacingOccurrences(of: "\n", with: " ").prefix(1800))
+    }
+
     private func see(_ part: String, _ wait: TimeInterval = 10, file: StaticString = #filePath, line: UInt = #line) {
         if any(part).waitForExistence(timeout: wait) { return }
         shot("missing")
         print("TREE \(app.debugDescription)")
-        XCTFail("not on screen: \(part)", file: file, line: line)
+        XCTFail("not on screen: \(part) | have: \(dump())", file: file, line: line)
     }
 
     private func tap(_ label: String, file: StaticString = #filePath, line: UInt = #line) {
