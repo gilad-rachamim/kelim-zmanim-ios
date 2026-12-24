@@ -11,7 +11,7 @@ struct HomeView: View {
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 30)) { context in
-            content(context.date)
+            content(Self.demo(context.date))
         }
         .sheet(item: $sheet) { kind in
             Group {
@@ -31,6 +31,14 @@ struct HomeView: View {
             if shot == "place" { sheet = .place }
             if shot == "alerts" { sheet = .alerts }
         }
+    }
+
+    /// לצילומי החנות בסימולטור בלבד: -demoNow 2026-12-25T10:00:00+02:00
+    private static func demo(_ date: Date) -> Date {
+        #if DEBUG
+        if let s = UserDefaults.standard.string(forKey: "demoNow"), let d = ISO8601DateFormatter().date(from: s) { return d }
+        #endif
+        return date
     }
 
     private func content(_ now: Date) -> some View {

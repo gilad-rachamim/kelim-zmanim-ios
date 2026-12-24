@@ -25,30 +25,23 @@ jobs:
       - name: Run in simulator
         run: |
           mkdir -p shots
-          DEVICE=$(xcrun simctl list devices available | grep -m1 -E '^ +iPhone' | grep -oE '[0-9A-F-]{36}')
+          DEVICE=$(xcrun simctl list devices available | grep -m1 -E '^ +iPhone 1[67] Pro Max \(' | grep -oE '[0-9A-F-]{36}')
           xcrun simctl boot "$DEVICE"
           xcrun simctl bootstatus "$DEVICE" -b
+          xcrun simctl status_bar "$DEVICE" override --time "9:41" --batteryState charged --batteryLevel 100
           xcrun simctl install "$DEVICE" build/Build/Products/Debug-iphonesimulator/Zmanim.app
-          xcrun simctl launch "$DEVICE" com.hakelim.zmanim
-          sleep 15
-          xcrun simctl io "$DEVICE" screenshot shots/1.png
-          xcrun simctl terminate "$DEVICE" com.hakelim.zmanim || true
-          xcrun simctl launch "$DEVICE" com.hakelim.zmanim -seenGuide YES
-          sleep 6
-          xcrun simctl io "$DEVICE" screenshot shots/2.png
-          xcrun simctl terminate "$DEVICE" com.hakelim.zmanim || true
-          xcrun simctl launch "$DEVICE" com.hakelim.zmanim -seenGuide YES -shot place
-          sleep 6
-          xcrun simctl io "$DEVICE" screenshot shots/3.png
-          xcrun simctl terminate "$DEVICE" com.hakelim.zmanim || true
-          xcrun simctl launch "$DEVICE" com.hakelim.zmanim -seenGuide YES -shot alerts
-          sleep 6
-          xcrun simctl io "$DEVICE" screenshot shots/4.png
-          xcrun simctl ui "$DEVICE" appearance dark
-          xcrun simctl terminate "$DEVICE" com.hakelim.zmanim || true
-          xcrun simctl launch "$DEVICE" com.hakelim.zmanim -seenGuide YES -city haifa
-          sleep 6
-          xcrun simctl io "$DEVICE" screenshot shots/5.png
+          shot() {
+            name=$1; shift
+            xcrun simctl terminate "$DEVICE" com.hakelim.zmanim || true
+            xcrun simctl launch "$DEVICE" com.hakelim.zmanim "$@"
+            sleep 12
+            xcrun simctl io "$DEVICE" screenshot shots/$name.png
+          }
+          shot guide -seenGuide NO
+          shot day -seenGuide YES -demoNow 2026-12-25T10:00:00+02:00
+          shot friday -seenGuide YES -demoNow 2026-12-25T15:20:00+02:00
+          shot place -seenGuide YES -shot place -demoNow 2026-12-25T10:00:00+02:00
+          shot alerts -seenGuide YES -shot alerts -demoNow 2026-12-25T10:00:00+02:00
       - uses: actions/upload-artifact@v4
         with:
           name: shots
