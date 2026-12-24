@@ -11,7 +11,7 @@ struct HomeView: View {
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 30)) { context in
-            content(context.date)
+            content(TestHooks.now(context.date))
         }
         .sheet(item: $sheet) { kind in
             Group {

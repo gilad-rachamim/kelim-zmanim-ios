@@ -19,9 +19,12 @@ struct ZmanimApp: App {
     @StateObject private var model = Model()
     @Environment(\.scenePhase) private var phase
 
+    init() { TestHooks.reset() }
+
     var body: some Scene {
         WindowGroup {
             HomeView()
+                .pendingProbe()
                 .environmentObject(model)
                 .environment(\.layoutDirection, .rightToLeft)
                 .environment(\.locale, Locale(identifier: "he_IL"))
